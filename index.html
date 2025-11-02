@@ -1,23 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>HackrTerm</title>
-  <style>
-    body {
-      background-color: black;
-      color: #00ff00;
-      font-family: 'Courier New', Courier, monospace;
-      padding: 20px;
+<div id="output"></div>
+<input type="text" id="cmd" placeholder="Type a command..." autofocus />
+<script>
+document.getElementById("cmd").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    const input = e.target.value.trim();
+    const output = document.getElementById("output");
+    const line = document.createElement("div");
+    line.textContent = "$ " + input;
+    output.appendChild(line);
+
+    // Command responses
+    const response = document.createElement("div");
+    if (input === "whoami") {
+      response.textContent = "Agent Zedekiah";
+    } else if (input === "date") {
+      response.textContent = new Date().toString();
+    } else if (input === "clear") {
+      output.innerHTML = "";
+      e.target.value = "";
+      return;
+    } else {
+      response.textContent = "Command not recognized.";
     }
-    .line::before {
-      content: "$ ";
-    }
-  </style>
-</head>
-<body>
-  <div class="line">Initializing system...</div>
-  <div class="line">Access granted.</div>
-  <div class="line">Welcome, Agent Zedekiah</div>
-</body>
-</html>
+    output.appendChild(response);
+    e.target.value = "";
+  }
+});
+</script>
